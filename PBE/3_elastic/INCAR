@@ -1,0 +1,20 @@
+SYSTEM   = SrNiO3 cubic, PBE
+PREC     = Accurate
+ENCUT    = 500
+ISPIN    = 2
+MAGMOM   = 0 2 0 0 0
+LREAL    = .FALSE.
+ADDGRID  = .TRUE.
+EDIFF    = 1E-08
+NELM     = 120
+# No Hubbard U (plain GGA-PBE)
+
+# Elastic constants by finite differences
+IBRION   = 6
+ISIF     = 3
+NFREE    = 4
+POTIM    = 0.015
+ISMEAR   = 0
+SIGMA    = 0.05
+LWAVE    = .FALSE.
+LCHARG   = .FALSE.

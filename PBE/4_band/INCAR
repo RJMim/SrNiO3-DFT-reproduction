@@ -1,0 +1,20 @@
+SYSTEM   = SrNiO3 cubic, PBE
+PREC     = Accurate
+ENCUT    = 500
+ISPIN    = 2
+MAGMOM   = 0 2 0 0 0
+LREAL    = .FALSE.
+ADDGRID  = .TRUE.
+EDIFF    = 1E-08
+NELM     = 120
+# No Hubbard U (plain GGA-PBE)
+
+# Non-self-consistent band structure (reads CHGCAR from 2_scf)
+ICHARG   = 11
+IBRION   = -1
+NSW      = 0
+ISMEAR   = 0
+SIGMA    = 0.05
+LORBIT   = 11
+LWAVE    = .FALSE.
+LCHARG   = .FALSE.

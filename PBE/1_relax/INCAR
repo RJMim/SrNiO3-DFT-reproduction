@@ -1,0 +1,20 @@
+SYSTEM   = SrNiO3 cubic, PBE
+PREC     = Accurate
+ENCUT    = 500
+ISPIN    = 2
+MAGMOM   = 0 2 0 0 0
+LREAL    = .FALSE.
+ADDGRID  = .TRUE.
+EDIFF    = 1E-08
+NELM     = 120
+# No Hubbard U (plain GGA-PBE)
+
+# Full relaxation: atoms + cell shape + volume
+IBRION   = 2
+ISIF     = 3
+NSW      = 100
+EDIFFG   = -0.001
+ISMEAR   = 0
+SIGMA    = 0.05
+LWAVE    = .FALSE.
+LCHARG   = .FALSE.
