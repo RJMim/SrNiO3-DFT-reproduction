@@ -109,13 +109,23 @@ PBE elastic constants are from the stress–strain method (`elastic_check/PBE`).
 | U (eV) | 2 | 5 | 6.2 | 8 | 11 |
 |---|---|---|---|---|---|
 | This work | 0.583 | 1.212 | 1.358 | 1.534 | 1.804 |
-| Reference | 0.811 | 1.217 | 1.360 | 1.536 | 1.783 |
+| Reference | 0.814 | 1.223 | 1.360 | 1.536 | 1.783 |
 
-**Optics.** The strongest absorption peak is near 24 eV (reference: about 23 eV).
+**Optics** (from `optics/*/OUTCAR`; interband transitions only; the energy grid in `OUTCAR` is coarse, about 0.32 eV):
+
+| Quantity | PBE (this work) | PBE (ref.) | PBE+U 6.2 eV (this work) | PBE+U 6.2 eV (ref.) |
+|---|---|---|---|---|
+| Strongest absorption peak (eV) | 23.8 | 23.02 | 23.9 | 23.11 |
+| Main low-energy ε₂ peak (eV) | 1.59 | 1.54 | 1.26 | 2.96 |
+| ε₁ maximum (eV) | 7.6 | 7.36 | 5.7 | 7.88 |
+| Reflectivity minimum (eV) | 19.3 | 18.41 | 18.8 | 18.56 |
+| R(0) | 0.74 | 0.884 | 0.56 | 0.875 |
+
+PBE agrees well. For PBE+U the ε₂ and ε₁ peaks differ from the reference. R(0) is lower, probably because only interband transitions are included.
 
 ## 6. Differences, limitations and known issues
 
-- **PBE+U lattice constant.** My relaxed lattice constant at U = 6.2 eV is 3.879 Å, about 1.7 % larger than the reference (3.813 Å). This is the most likely reason for the softer C12 and C44 below.
+- **PBE+U lattice constant.** The reference does not state the U value used for its PBE+U entry in Table 1, and U = 6.2 eV is assumed here. My relaxed lattice constant at U = 6.2 eV is 3.879 Å, about 1.7 % larger than the reference (3.813 Å). This is the most likely reason for the softer C12 and C44 below.
 - **PBE+U elastic constants.** C12 (63.8 vs 115.1 GPa) and C44 (42.9 vs 84.8 GPa) differ strongly from the reference. A stress–strain check (`elastic_check/PBE_U6.2`) gives similar values (roughly 207 / 63 / 41 GPa), so the difference is not an artefact of the finite-difference method. Repeating the elastic calculation at the reference lattice constant is the next test.
 - **PBE elastic constants.** The Ni moment changes with strain and volume, so these calculations are sensitive. The file `PBE/3_elastic/ELASTIC_TENSOR` is the finite-difference PBE result (about 134.9 / 98.9 / 76.5 GPa for C11 / C12 / C44). It is kept for completeness but is **not** the value used in the report, which uses the stress–strain result above.
 - **U = 8 eV and U = 11 eV: SCF not converged.** In `U_scan/U8/2_scf` and `U_scan/U11/2_scf` the electronic loop stopped at the 120-step limit (`NELM = 120`) without reaching `EDIFF = 1E-8`; the energy was still changing at the 10⁻⁴ eV level. The U = 8 eV gap and half-metal result and all U = 11 eV results should therefore be treated as provisional. The other runs (PBE, U = 2, 5, 6.2 eV) converged normally.
