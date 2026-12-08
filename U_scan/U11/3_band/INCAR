@@ -1,0 +1,26 @@
+SYSTEM   = SrNiO3 cubic, PBE+U U=11
+PREC     = Accurate
+ENCUT    = 500
+ISPIN    = 2
+MAGMOM   = 0 2 0 0 0
+LREAL    = .FALSE.
+ADDGRID  = .TRUE.
+EDIFF    = 1E-08
+NELM     = 120
+# Hubbard U on Ni 3d (Dudarev); order = Sr Ni O
+LDAU     = .TRUE.
+LDAUTYPE = 2
+LDAUL    = -1 2 -1
+LDAUU    = 0 11 0
+LDAUJ    = 0 0 0
+LMAXMIX  = 4
+
+# Band structure (reads CHGCAR)
+ICHARG   = 11
+IBRION   = -1
+NSW      = 0
+ISMEAR   = 0
+SIGMA    = 0.05
+LORBIT   = 11
+LWAVE    = .FALSE.
+LCHARG   = .FALSE.
