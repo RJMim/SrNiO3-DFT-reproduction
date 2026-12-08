@@ -1,0 +1,25 @@
+SYSTEM   = SrNiO3 PBE_U6.2 stress-strain xy_m
+PREC     = Accurate
+ENCUT    = 500
+ISPIN    = 2
+MAGMOM   = 0 2 0 0 0
+LREAL    = .FALSE.
+ADDGRID  = .TRUE.
+EDIFF    = 1E-08
+NELM     = 120
+LDAU     = .TRUE.
+LDAUTYPE = 2
+LDAUL    = -1 2 -1
+LDAUU    = 0 6.2 0
+LDAUJ    = 0 0 0
+LMAXMIX  = 4
+
+# Static run, stress tensor at small strain (starts from equilibrium wavefunction)
+ISTART   = 1
+IBRION   = -1
+NSW      = 0
+ISIF     = 2
+ISMEAR   = 1
+SIGMA    = 0.1
+LWAVE    = .FALSE.
+LCHARG   = .FALSE.
