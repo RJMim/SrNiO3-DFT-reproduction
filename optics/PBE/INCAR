@@ -1,0 +1,21 @@
+SYSTEM   = SrNiO3 cubic, optics PBE
+PREC     = Accurate
+ENCUT    = 500
+ISPIN    = 2
+MAGMOM   = 0 2 0 0 0
+LREAL    = .FALSE.
+ADDGRID  = .TRUE.
+EDIFF    = 1E-08
+NELM     = 120
+
+# Optical properties (dielectric function, independent-particle)
+IBRION   = -1
+NSW      = 0
+ISMEAR   = 0
+SIGMA    = 0.05
+LOPTICS  = .TRUE.
+CSHIFT   = 0.1
+NBANDS   = 64
+NEDOS    = 3001
+LWAVE    = .FALSE.
+LCHARG   = .FALSE.
